@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Processing Web App</title>
+    <style>
+        body {
+            background-color: #111;
+            color: white;
+            text-align: center;
+            font-family: Arial;
+        }
+        img {
+            width: 300px;
+            margin: 10px;
+            border-radius: 10px;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Image Processing System</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" required>
+        <button type="submit">Upload & Process</button>
+    </form>
+
+    {% if original %}
+        <h2>Regions Detected: {{ count }}</h2>
+
+        <div class="container">
+            <div>
+                <h3>Original</h3>
+                <img src="data:image/jpeg;base64,{{ original }}">
+            </div>
+
+            <div>
+                <h3>Edges</h3>
+                <img src="data:image/jpeg;base64,{{ edges }}">
+            </div>
+
+            <div>
+                <h3>Region Detection</h3>
+                <img src="data:image/jpeg;base64,{{ detected }}">
+            </div>
+
+            <div>
+                <h3>K-Means Segmentation</h3>
+                <img src="data:image/jpeg;base64,{{ segmented }}">
+            </div>
+        </div>
+    {% endif %}
+
+</body>
+</html>
